@@ -40,7 +40,7 @@ The familiar Laravel dashboard groupings, color palette, page cards, table patte
 
 ## Local sample data and simulations
 
-- `assets/js/storage.js` initializes clearly fictional demonstration records in `LocalStorage`, namespaced under `sulopWaterConnectMirror.v1`. Changes persist in the current browser profile and are not shared across browsers or devices.
+- `storage.js` initializes clearly fictional demonstration records in `LocalStorage`, namespaced under `sulopWaterConnectMirror.v1`. Changes persist in the current browser profile and are not shared across browsers or devices.
 - Use **Profile & Settings → Reset sample data** to restore the starter dataset for this browser.
 - Staff/user records are display-only and do not create login accounts. The demo login uses one fixed Super Admin sample credential in local JavaScript; it is separate from the staff records and from Laravel authentication.
 - The GCash-labeled option is a UI simulation only. It does not open a wallet, send a payment request, or confirm a transfer. A pending sample transaction changes a sample bill only when manually marked verified in the demo; that action is not evidence that funds were received.
@@ -57,11 +57,10 @@ HTML_MIRROR/
 ├── index.html       # Super Admin demo login
 ├── dashboard.html
 ├── README.md
-├── assets/
-│   ├── css/      # layout, components, responsive rules
-│   ├── js/       # browser storage, demo login, rendering, navigation, dashboard logic
-│   └── images/   # copied Sulop WaterConnect and partner seals
-└── pages/        # standalone feature pages
+├── *.html        # standalone feature pages
+├── *.css         # layout, components, responsive rules
+├── *.js          # browser storage, demo login, rendering, navigation, dashboard logic
+└── *.png         # copied Sulop WaterConnect and partner seals
 ```
 
 The mirror runs without a build step or external JavaScript dependency. It is an independent frontend demonstration, not a production replacement for the authenticated Laravel application.

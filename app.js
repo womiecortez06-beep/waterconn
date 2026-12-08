@@ -28,7 +28,7 @@
     };
 
     function linkPrefix() {
-        return location.pathname.toLowerCase().includes("/pages/") ? "../" : "";
+        return "";
     }
 
     function shell() {
@@ -41,8 +41,8 @@
             <aside class="sidebar" aria-label="Primary navigation">
                 <a class="brand" href="${prefix}dashboard.html" aria-label="Sulop WaterConnect home">
                     <span class="brand-seals">
-                        <img src="${prefix}assets/images/municipality-of-sulop-seal.png" alt="Municipality of Sulop seal">
-                        <img src="${prefix}assets/images/davao-del-sur-state-college.png" alt="Davao del Sur State College seal">
+                        <img src="${prefix}municipality-of-sulop-seal.png" alt="Municipality of Sulop seal">
+                        <img src="${prefix}davao-del-sur-state-college.png" alt="Davao del Sur State College seal">
                     </span>
                     <span class="brand-copy"><small>SULOP</small><strong>WaterConnect</strong></span>
                 </a>
@@ -50,7 +50,7 @@
                 <div class="sidebar-user"><div class="signed-in">
                     <div class="signed-in-label">SIGNED IN · DEMO</div>
                     <div class="user-identity"><div class="user-avatar">${UI.escapeHTML(initial)}</div><div><strong>${UI.escapeHTML(profile.name)}</strong><span>${UI.escapeHTML(profile.email)}</span></div></div>
-                    <div class="user-actions"><a href="${prefix}pages/settings.html">Profile</a><a href="${prefix}index.html" data-demo-logout>Log out</a></div>
+                    <div class="user-actions"><a href="${prefix}settings.html">Profile</a><a href="${prefix}index.html" data-demo-logout>Log out</a></div>
                 </div></div>
             </aside>
             <div class="main-column">
@@ -61,14 +61,14 @@
                     <button class="mobile-menu-button" type="button" aria-label="Open navigation menu" aria-expanded="false" data-mobile-menu>
                         <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
                     </button>
-                    <a class="mobile-brand" href="${prefix}dashboard.html"><img src="${prefix}assets/images/municipality-of-sulop-seal.png" alt=""><img src="${prefix}assets/images/davao-del-sur-state-college.png" alt=""><strong>SULOP<br>WaterConnect</strong></a>
+                    <a class="mobile-brand" href="${prefix}dashboard.html"><img src="${prefix}municipality-of-sulop-seal.png" alt=""><img src="${prefix}davao-del-sur-state-college.png" alt=""><strong>SULOP<br>WaterConnect</strong></a>
                     <div class="page-heading"><h1>${UI.escapeHTML(title)}</h1></div>
                     <div class="topbar-actions">
-                        <a class="icon-button" href="${prefix}pages/notifications.html" aria-label="Notifications${unread ? `, ${unread} unread` : ""}" title="Notifications">
+                        <a class="icon-button" href="${prefix}notifications.html" aria-label="Notifications${unread ? `, ${unread} unread` : ""}" title="Notifications">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 1 0-12 0v3.2a2 2 0 0 1-.6 1.4L4 17h5m6 0a3 3 0 1 1-6 0"/></svg>${unread ? `<span class="notification-count">${unread}</span>` : ""}
                         </a>
                         <div class="profile-menu"><button class="profile-button" type="button" aria-expanded="false" data-profile-menu>${UI.escapeHTML(profile.name)} <span aria-hidden="true">⌄</span></button>
-                            <div class="profile-menu-list"><a href="${prefix}pages/settings.html">Profile & settings</a><a href="${prefix}index.html" data-demo-logout>Log out</a></div>
+                            <div class="profile-menu-list"><a href="${prefix}settings.html">Profile & settings</a><a href="${prefix}index.html" data-demo-logout>Log out</a></div>
                         </div>
                     </div>
                 </header>
@@ -108,7 +108,7 @@
         return `${pageIntro("Search by name, account, email, phone, address, or barangay.", `<button class="btn btn-primary" data-action="new-consumer">Add consumer</button>`)}
             <div class="demo-banner"><strong>Standalone sample records:</strong> consumer entries are separate from the Laravel database. New records stay in this browser's LocalStorage.</div>
             <section class="summary-grid" aria-label="Consumer classifications">${cards.map(([label, classification, total]) => `<button class="summary-card classification-card" type="button" data-classification="${classification}" aria-label="Filter ${label}"><span class="summary-label">${label}</span><p class="summary-value">${total}</p><span class="summary-help">Select to filter</span></button>`).join("")}</section>
-            <section class="surface"><div class="section-head"><div><h2>Consumer Records</h2><p>Registration and account status are shown separately from bill payment status.</p></div><div class="action-row"><a class="btn btn-secondary btn-small" href="${linkPrefix()}pages/household-map.html">Household map</a></div></div>
+            <section class="surface"><div class="section-head"><div><h2>Consumer Records</h2><p>Registration and account status are shown separately from bill payment status.</p></div><div class="action-row"><a class="btn btn-secondary btn-small" href="${linkPrefix()}household-map.html">Household map</a></div></div>
                 <div class="toolbar">
                     <div class="field search-field"><label for="consumer-search">Search consumers</label><input id="consumer-search" type="search" placeholder="Name, account, email, phone, address" data-live-search value="${UI.escapeHTML(document.querySelector("#consumer-search")?.value || "")}"></div>
                     <div class="field filter-field"><label for="consumer-classification">Classification</label><select id="consumer-classification" data-live-filter="classification"><option value="">All classifications</option>${["Residential", "Commercial", "Institutional", "Industrial"].map((item) => `<option>${item}</option>`).join("")}</select></div>
@@ -116,7 +116,7 @@
                     <button class="btn btn-secondary" data-action="clear-consumer-filters">Clear filters</button>
                 </div>
                 <div class="table-wrap"><table class="data-table"><thead><tr><th>Consumer</th><th>Account</th><th>Barangay</th><th>Service address</th><th>Classification</th><th>Registration</th><th>Status / bill</th><th>Actions</th></tr></thead><tbody id="consumer-table-body"></tbody></table></div>
-                <div class="section-head"><p id="consumer-count" class="fine-print" style="margin:0"></p><a class="btn btn-secondary btn-small" href="${linkPrefix()}pages/trash.html">View Trash</a></div>
+                <div class="section-head"><p id="consumer-count" class="fine-print" style="margin:0"></p><a class="btn btn-secondary btn-small" href="${linkPrefix()}trash.html">View Trash</a></div>
             </section>`;
     }
 
@@ -154,7 +154,7 @@
         return `${pageIntro("Staff accounts use the Water Staff or Super Admin labels shown in the Laravel interface.", `<button class="btn btn-primary" data-action="new-user">Create staff account</button>`)}
             <div class="demo-banner"><strong>Simulation:</strong> no accounts, passwords, authentication, or roles are created in Laravel. Staff records are stored locally in this browser.</div>
             <section class="summary-grid">${summaryCard("Staff accounts", total, "Local demo records", "#176b4d", "♧")}${summaryCard("Active", active, "Can be deactivated below", "#d4a72c", "✓")}${summaryCard("Inactive", total - active, "Can be reactivated", "#b83232", "◷")}${summaryCard("Deleted records", window.WaterStore.get("trashed").filter((item) => item.type === "users").length, "Available in Trash", "#66736d", "⌫")}</section>
-            <section class="surface"><div class="section-head"><div><h2>Water Staff</h2><p>Filter, edit, activate, deactivate, or move demo records to Trash.</p></div><a class="btn btn-secondary btn-small" href="${linkPrefix()}pages/trash.html">Open Trash</a></div>
+            <section class="surface"><div class="section-head"><div><h2>Water Staff</h2><p>Filter, edit, activate, deactivate, or move demo records to Trash.</p></div><a class="btn btn-secondary btn-small" href="${linkPrefix()}trash.html">Open Trash</a></div>
                 <div class="toolbar"><div class="field search-field"><label for="user-search">Search staff</label><input id="user-search" type="search" placeholder="Name or email" data-live-search></div><div class="field filter-field"><label for="user-status">Account status</label><select id="user-status" data-live-filter="status"><option value="">All statuses</option><option value="true">Active</option><option value="false">Inactive</option></select></div></div>
                 <div id="users-table">${userRows()}</div></section>`;
     }
@@ -184,7 +184,7 @@
         return `${pageIntro(intro, verificationOnly ? "" : `<button class="btn btn-primary" data-action="new-payment">Record demo payment</button>`)}
             <div class="demo-banner"><strong>No real payments:</strong> this mirror never contacts GCash or a payment gateway. Demo verification updates only LocalStorage and must not be used to claim money was received.</div>
             <section class="summary-grid">${summaryCard("Transactions", allPayments.length, "Local demo records", "#176b4d", "₱")}${summaryCard("Pending review", allPayments.filter((item) => item.status === "PENDING").length, "Not counted as paid", "#d4a72c", "◷")}${summaryCard("Verified sample", allPayments.filter((item) => item.status === "APPROVED").length, "Demo verification only", "#176b4d", "✓")}${summaryCard("Outstanding sample bills", UI.peso(outstanding), "Across current sample bills", "#b83232", "₱")}</section>
-            <section class="surface"><div class="section-head"><div><h2>${title}</h2><p>Bill balances only change when a pending demo payment is explicitly marked verified.</p></div>${verificationOnly ? `<a class="btn btn-secondary btn-small" href="${linkPrefix()}pages/payments.html">Payment ledger</a>` : ""}</div>
+            <section class="surface"><div class="section-head"><div><h2>${title}</h2><p>Bill balances only change when a pending demo payment is explicitly marked verified.</p></div>${verificationOnly ? `<a class="btn btn-secondary btn-small" href="${linkPrefix()}payments.html">Payment ledger</a>` : ""}</div>
                 ${!verificationOnly ? `<div class="toolbar"><div class="field search-field"><label for="payment-search">Search payments</label><input id="payment-search" type="search" placeholder="Reference, consumer, method" data-live-search></div><div class="field filter-field"><label for="payment-status">Status</label><select id="payment-status" data-live-filter="status"><option value="">All statuses</option><option value="APPROVED">Verified</option><option value="PENDING">Pending review</option><option value="REJECTED">Rejected</option></select></div></div>` : ""}
                 <div class="table-wrap"><table class="data-table"><thead><tr><th>Reference</th><th>Consumer</th><th>Amount</th><th>Method</th><th>Status</th><th>Proof</th><th>Actions</th></tr></thead><tbody id="payment-table-body">${paymentRows(visible)}</tbody></table></div></section>`;
     }
@@ -204,7 +204,7 @@
 
     function renderBills() {
         const consumers = window.WaterStore.get("consumers").filter((item) => Number(item.amount) > 0);
-        return `${pageIntro("Current-period bills are derived from sample consumer balances; billing history is not connected to Laravel.", `<a class="btn btn-secondary" href="${linkPrefix()}pages/payments.html">Payment ledger</a>`)}
+        return `${pageIntro("Current-period bills are derived from sample consumer balances; billing history is not connected to Laravel.", `<a class="btn btn-secondary" href="${linkPrefix()}payments.html">Payment ledger</a>`)}
             <div class="demo-banner"><strong>Bill status rule:</strong> paid means the saved paid amount covers the sample bill. An outstanding balance past its due date is labeled overdue; no-bill records are omitted.</div>
             <section class="surface"><div class="section-head"><div><h2>Billing Records</h2><p>Outstanding balances are calculated from each local consumer record.</p></div></div>
             <div class="toolbar"><div class="field search-field"><label for="bill-search">Search bills</label><input id="bill-search" type="search" placeholder="Bill, consumer, account" data-live-search></div><div class="field filter-field"><label for="bill-status">Bill status</label><select id="bill-status" data-live-filter="status"><option value="">All statuses</option><option>Paid</option><option>Unpaid</option><option>Overdue</option><option>Partially Paid</option></select></div></div>
@@ -289,7 +289,7 @@
             const status = mapStatus(consumer);
             return `<button class="map-marker" type="button" style="background:${statusColors[status]}" title="${UI.escapeHTML(consumer.name)} · ${statusLabels[status]}" aria-label="${UI.escapeHTML(consumer.name)}, ${statusLabels[status]}" data-map-marker data-id="${consumer.id}" data-lat="${Number(consumer.lat)}" data-lng="${Number(consumer.lng)}" data-action="view-consumer"></button>`;
         }).join("");
-        return `${pageIntro("Only coordinates entered on consumer records are shown. No coordinates are inferred or fabricated.", `<a class="btn btn-secondary" href="${linkPrefix()}pages/consumers.html">Manage consumer locations</a>`)}
+        return `${pageIntro("Only coordinates entered on consumer records are shown. No coordinates are inferred or fabricated.", `<a class="btn btn-secondary" href="${linkPrefix()}consumers.html">Manage consumer locations</a>`)}
             <div class="demo-banner"><strong>Location data note:</strong> sample accounts do not contain verified GPS coordinates by default. Add latitude and longitude to a consumer record before a marker can appear. Status represents the current sample bill; a pending demo payment is yellow until reviewed.</div>
             <form class="toolbar" id="map-filters"><div class="field search-field"><label for="map-search">Search household</label><input id="map-search" type="search" placeholder="Name, account, address, or barangay" value="${UI.escapeHTML(searchQuery)}"></div>
                 <div class="field filter-field"><label for="map-barangay">Barangay</label><select id="map-barangay"><option value="">All barangays</option>${barangays.map((barangay) => `<option value="${UI.escapeHTML(barangay)}"${barangayFilter === barangay ? " selected" : ""}>${UI.escapeHTML(barangay)}</option>`).join("")}</select></div>
@@ -299,7 +299,7 @@
             <section class="surface"><div class="section-head"><div><h2>Household locations and billing status — Sulop, Davao del Sur</h2><p>Click a marker to review that sample consumer record. Status uses outstanding balance on the applicable bill.</p></div><span class="fine-print">${located.length} mapped · ${missing} without coordinates · ${visible.length} visible</span></div>
                 <div class="surface-body"><div class="map-canvas" id="map-canvas" role="application" aria-label="OpenStreetMap household map"><div class="map-layer" id="map-layer">${markers}</div>
                     <div class="map-controls" aria-label="Map controls"><button type="button" data-map-zoom="1" aria-label="Zoom in">+</button><button type="button" data-map-zoom="-1" aria-label="Zoom out">−</button><button type="button" data-map-reset aria-label="Reset map to Sulop">⌂</button></div>
-                    ${visible.length && located.length === 0 ? `<div class="map-empty"><strong>No verified coordinates available</strong><p>Household markers are intentionally omitted until valid coordinates are entered in consumer records. This prevents invented household locations.</p><a class="btn btn-primary" style="width:max-content;margin-top:10px" href="${linkPrefix()}pages/consumers.html">Add a location</a></div>` : ""}
+                    ${visible.length && located.length === 0 ? `<div class="map-empty"><strong>No verified coordinates available</strong><p>Household markers are intentionally omitted until valid coordinates are entered in consumer records. This prevents invented household locations.</p><a class="btn btn-primary" style="width:max-content;margin-top:10px" href="${linkPrefix()}consumers.html">Add a location</a></div>` : ""}
                     ${visible.length === 0 ? `<div class="map-empty"><strong>No households match these filters</strong><p>Change the search, billing period, or payment status and apply filters again.</p></div>` : ""}
                     <div class="map-tile-error" id="map-tile-error" role="status" hidden></div>
                     <a class="map-attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a></div>
@@ -489,7 +489,7 @@
             return `${pageIntro("Recent changes made in this browser demo only.", "")}<section class="surface"><div class="section-head"><div><h2>Audit events</h2><p>Passwords, credentials, and payment details are not recorded here.</p></div></div>${rows.length ? `<div class="table-wrap"><table class="data-table"><thead><tr><th>Action</th><th>Details</th><th>Time</th></tr></thead><tbody>${rows.map((entry) => `<tr><td>${UI.escapeHTML(entry.action)}</td><td>${UI.escapeHTML(entry.detail)}</td><td>${UI.date(entry.createdAt)}</td></tr>`).join("")}</tbody></table></div>` : UI.emptyState("No demo activity", "Actions taken in the mirror will be logged here.")}</section>`;
         }
         const [title, description, body] = tableViews[pageKey] || ["Workspace", "This static mirror includes a view-only placeholder for this Laravel module.", UI.emptyState("View-only demo section", "The Laravel workflow depends on backend authorization and database services not included in this static mirror.")];
-        const tools = pageKey === "water-accounts" ? `<a class="btn btn-secondary" href="${linkPrefix()}pages/consumers.html">Manage consumers</a>` : pageKey === "consumer-verification" ? `<a class="btn btn-secondary" href="${linkPrefix()}pages/consumers.html">Consumer records</a>` : "";
+        const tools = pageKey === "water-accounts" ? `<a class="btn btn-secondary" href="${linkPrefix()}consumers.html">Manage consumers</a>` : pageKey === "consumer-verification" ? `<a class="btn btn-secondary" href="${linkPrefix()}consumers.html">Consumer records</a>` : "";
         return `${pageIntro(description, tools)}<section class="surface"><div class="section-head"><div><h2>${title}</h2><p>Standalone mirror data only.</p></div></div>${body}</section>`;
     }
 
@@ -732,7 +732,7 @@
             case "demo-logout":
                 event.preventDefault();
                 window.sessionStorage.removeItem(AUTH_KEY);
-                window.location.assign(`${location.pathname.toLowerCase().includes("/pages/") ? "../" : ""}index.html`);
+                window.location.assign("index.html");
                 break;
             default: break;
         }
@@ -852,8 +852,7 @@
 
     function initialize() {
         if (window.sessionStorage.getItem(AUTH_KEY) !== "super-admin") {
-            const loginPage = location.pathname.toLowerCase().includes("/pages/") ? "../index.html" : "index.html";
-            window.location.replace(loginPage);
+            window.location.replace("index.html");
             return;
         }
         try {

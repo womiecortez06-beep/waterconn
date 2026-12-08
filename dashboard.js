@@ -59,7 +59,7 @@
         const collectionRate = billed ? Math.round(percentPaid / billed * 100) : 0;
 
         return `<div class="page-intro"><div><h2>Welcome back, ${escapeHTML(firstName)}</h2><p>Here is a snapshot of water utility operations from the browser demo workspace.</p></div>
-            <a class="btn btn-secondary no-print" href="${window.WaterNavigation.linkHref("pages/reports.html")}">View reports</a></div>
+            <a class="btn btn-secondary no-print" href="${window.WaterNavigation.linkHref("reports.html")}">View reports</a></div>
             <div class="demo-banner"><strong>Standalone demo data:</strong> figures on this mirror are stored in this browser only. They are illustrative local records, not live Laravel database totals.</div>
             <section class="summary-grid" aria-label="Dashboard summary">
                 ${summaryCard(role === "Consumer" ? "Current Bill" : "Total Consumers", role === "Consumer" ? peso(consumers[0]?.amount || 0) : consumers.length.toLocaleString(), role === "Consumer" ? "Most recently issued bill" : "Registered demo accounts", "#176b4d", "♧")}
@@ -68,7 +68,7 @@
                 ${summaryCard(role === "Consumer" ? "Water Consumption" : "Verified Payments", role === "Consumer" ? "— m³" : peso(verifiedAmount), role === "Consumer" ? "No meter reading in this demo" : `${verified.length} verified sample transactions`, "#176b4d", "↗")}
             </section>
             <section class="surface" aria-label="Water service follow-up" style="margin-bottom:20px">
-                <div class="section-head"><div><h2>Water service follow-up</h2><p>Demo indicators based on the saved local account records.</p></div><a class="btn btn-secondary btn-small" href="${window.WaterNavigation.linkHref("pages/water-accounts.html")}">Review accounts</a></div>
+                <div class="section-head"><div><h2>Water service follow-up</h2><p>Demo indicators based on the saved local account records.</p></div><a class="btn btn-secondary btn-small" href="${window.WaterNavigation.linkHref("water-accounts.html")}">Review accounts</a></div>
                 <div class="surface-body" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:11px">
                     ${[["Active accounts", consumers.filter((consumer) => consumer.status === "Active").length], ["Suspended / closed", consumers.filter((consumer) => ["Suspended", "Closed"].includes(consumer.status)).length], ["Overdue bills", overdue.length], ["Open requests", openServiceRequests]].map(([label, value]) => `<div style="padding:12px;border-radius:9px;background:#f6f4ec"><span class="fine-print">${label}</span><strong style="display:block;margin-top:5px;font-size:19px">${value}</strong></div>`).join("")}
                     <div class="meter"><span>Collection rate</span><strong>${collectionRate}%</strong><div class="meter-track"><div class="meter-fill" style="width:${collectionRate}%"></div></div></div>
@@ -76,16 +76,16 @@
             </section>
             <div class="content-grid two">
                 <section class="surface"><div class="section-head"><div><h2>Billing overview</h2><p>Current sample bill totals by consumer classification.</p></div></div>${classificationChart(consumers)}</section>
-                <section class="surface"><div class="section-head"><div><h2>Recent payment activity</h2><p>Most recent sample transactions.</p></div><a class="table-primary" href="${window.WaterNavigation.linkHref("pages/payments.html")}">View all →</a></div>
+                <section class="surface"><div class="section-head"><div><h2>Recent payment activity</h2><p>Most recent sample transactions.</p></div><a class="table-primary" href="${window.WaterNavigation.linkHref("payments.html")}">View all →</a></div>
                     <div class="surface-body"><div class="activity-list">${recentPayments.length ? recentPayments.map((payment) => {
                         const consumer = consumers.find((item) => item.id === payment.consumerId);
                         return `<div class="activity-item"><div><strong>${escapeHTML(payment.reference)}</strong><span>${escapeHTML(consumer?.name || "Consumer record unavailable")} · ${escapeHTML(payment.method)}</span></div><div style="text-align:right">${badge(window.WaterUI.paymentStatusLabel(payment.status))}<span>${peso(payment.amount)} · ${date(payment.createdAt)}</span></div></div>`;
                     }).join("") : window.WaterUI.emptyState("No payment records", "Payments will appear here.")}</div></div>
                 </section>
-                <section class="surface"><div class="section-head"><div><h2>Recent Notifications</h2><p>System activity and billing alerts.</p></div><a class="table-primary" href="${window.WaterNavigation.linkHref("pages/notifications.html")}">View all →</a></div>
+                <section class="surface"><div class="section-head"><div><h2>Recent Notifications</h2><p>System activity and billing alerts.</p></div><a class="table-primary" href="${window.WaterNavigation.linkHref("notifications.html")}">View all →</a></div>
                     <div class="surface-body"><div class="activity-list">${recentNotifications.length ? recentNotifications.map((item) => `<div class="activity-item"><div><strong>${escapeHTML(item.title)}</strong><span>${escapeHTML(item.message)}</span></div><div>${badge(item.status)}<time>${date(item.createdAt)}</time></div></div>`).join("") : window.WaterUI.emptyState("No notifications", "New alerts will appear here.")}</div></div>
                 </section>
-                <section class="surface"><div class="section-head"><div><h2>Operational summary</h2><p>Key figures from sample records.</p></div><a class="table-primary" href="${window.WaterNavigation.linkHref("pages/consumers.html")}">Consumers →</a></div>
+                <section class="surface"><div class="section-head"><div><h2>Operational summary</h2><p>Key figures from sample records.</p></div><a class="table-primary" href="${window.WaterNavigation.linkHref("consumers.html")}">Consumers →</a></div>
                     <div class="surface-body" style="display:grid;gap:12px">
                         <div class="meter"><span>Registered consumers</span><strong>${consumers.length}</strong></div>
                         <div class="meter"><span>Approved payments</span><strong>${verified.length}</strong></div>

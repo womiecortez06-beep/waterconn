@@ -4,35 +4,34 @@
     const groups = [
         { title: "Main", items: [["Dashboard", "dashboard.html", "home"]] },
         { title: "Consumer Management", items: [
-            ["Consumer Verification", "pages/consumer-verification.html", "verify"],
-            ["Consumers", "pages/consumers.html", "people"],
-            ["Household Map", "pages/household-map.html", "map"],
-            ["Water Accounts", "pages/water-accounts.html", "account"],
-            ["Meters", "pages/meters.html", "meter"]
+            ["Consumer Verification", "consumer-verification.html", "verify"],
+            ["Consumers", "consumers.html", "people"],
+            ["Household Map", "household-map.html", "map"],
+            ["Water Accounts", "water-accounts.html", "account"],
+            ["Meters", "meters.html", "meter"]
         ] },
         { title: "Billing & Payments", items: [
-            ["Bills", "pages/bills.html", "bill"],
-            ["Rates", "pages/rates.html", "rates"],
-            ["Payments", "pages/payments.html", "payment"],
-            ["Payments Verification", "pages/payment-verification.html", "verify"],
-            ["Payment History", "pages/payment-history.html", "history"],
-            ["Receipts", "pages/receipts.html", "receipt"]
+            ["Bills", "bills.html", "bill"],
+            ["Rates", "rates.html", "rates"],
+            ["Payments", "payments.html", "payment"],
+            ["Payments Verification", "payment-verification.html", "verify"],
+            ["Payment History", "payment-history.html", "history"],
+            ["Receipts", "receipts.html", "receipt"]
         ] },
-        { title: "Service Management", items: [["Service Requests", "pages/service-requests.html", "service"]] },
+        { title: "Service Management", items: [["Service Requests", "service-requests.html", "service"]] },
         { title: "Communication", items: [
-            ["Notifications", "pages/notifications.html", "notification"],
-            ["Announcements", "pages/announcements.html", "announcement"]
+            ["Notifications", "notifications.html", "notification"],
+            ["Announcements", "announcements.html", "announcement"]
         ] },
-        { title: "Reporting", items: [["Reports & AI Insights", "pages/reports.html", "reports"]] },
+        { title: "Reporting", items: [["Reports & AI Insights", "reports.html", "reports"]] },
         { title: "System", items: [
-            ["User Management", "pages/users.html", "people"],
-            ["Trash", "pages/trash.html", "trash"],
-            ["Audit Logs", "pages/audit-logs.html", "history"]
+            ["User Management", "users.html", "people"],
+            ["Trash", "trash.html", "trash"],
+            ["Audit Logs", "audit-logs.html", "history"]
         ] }
     ];
 
     const paths = {
-        "index.html": "dashboard",
         "dashboard.html": "dashboard",
         "users.html": "users",
         "consumers.html": "consumers",
@@ -75,7 +74,7 @@
     };
 
     function linkHref(target) {
-        return window.location.pathname.toLowerCase().includes("/pages/") ? `../${target}` : target;
+        return target;
     }
 
     function activePage() {
