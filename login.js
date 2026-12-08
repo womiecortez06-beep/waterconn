@@ -5,6 +5,10 @@
     const DEMO_EMAIL = "admin@sulopwater.gov.ph";
     const DEMO_PASSWORD = "SulopDemo2026!";
 
+    if (window.location.search) {
+        window.history.replaceState(null, "", `${window.location.pathname}${window.location.hash}`);
+    }
+
     if (window.sessionStorage.getItem(SESSION_KEY) === "super-admin") {
         window.location.replace("dashboard.html");
         return;
