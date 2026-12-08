@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#083c2e">
+    <title>Sulop WaterConnect — Demo Login</title>
+    <link rel="icon" href="assets/images/municipality-of-sulop-seal.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <script defer src="assets/js/login.js"></script>
+</head>
+<body class="login-page">
+    <main class="login-card">
+        <div class="login-brand">
+            <img src="assets/images/municipality-of-sulop-seal.png" alt="Municipality of Sulop seal">
+            <img src="assets/images/davao-del-sur-state-college.png" alt="Davao del Sur State College seal">
+            <div><span>SULOP</span><strong>WaterConnect</strong></div>
+        </div>
+        <h1>Super Admin Demo Login</h1>
+        <p class="login-description">Sign in to open the browser-only HTML mirror.</p>
+        <div class="demo-banner"><strong>Demo credentials</strong><br>
+            Email: <code>admin@sulopwater.gov.ph</code><br>
+            Password: <code>SulopDemo2026!</code>
+        </div>
+        <form id="login-form" class="login-form">
+            <div class="field">
+                <label for="login-email">Email</label>
+                <input id="login-email" name="email" type="email" autocomplete="username" required value="admin@sulopwater.gov.ph">
+            </div>
+            <div class="field">
+                <label for="login-password">Password</label>
+                <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+            </div>
+            <p id="login-error" class="login-error" role="alert" aria-live="polite"></p>
+            <button class="btn btn-primary login-submit" type="submit">Sign in as Super Admin</button>
+        </form>
+        <p class="login-warning">Practice login only. This static JavaScript demo is not secure authentication and does not protect data like the Laravel application.</p>
+    </main>
+    <noscript>This demo login needs JavaScript enabled.</noscript>
+</body>
+</html>
